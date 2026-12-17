@@ -7,8 +7,8 @@
 我们采用**“清单索引 + 保留插件自带 README”**的方式收录（不把你的源码仓库整个复制进来，方便你继续在自己的 GitHub 仓库独立发版与维护）：
 
 1. Fork 本仓库。
-2. 新建目录 `plugins/<你的插件id>/`（`<id>` 需与仓库 `package.json` 的 `name` 一致，仅限小写字母、数字和短横线，2–48 位）。
-3. 在该目录下放置两个文件：
+2. 在 **`community/`** 目录下新建子目录 `community/<你的插件id>/`（`<id>` 需与仓库 `package.json` 的 `name` 一致，仅限小写字母、数字和短横线，2–48 位；外部 PR 请勿直接修改 `verified/` 或 `builtin/`）。
+3. 在 `community/<你的插件id>/` 下放置两个文件：
    - `manifest.json`（格式见 [`schema/plugin.schema.json`](schema/plugin.schema.json)）：
      ```json
      {
@@ -26,7 +26,7 @@
      }
      ```
    - `README.md`：**直接放入你插件自己的完整 `README.md`**，保留安装方式、功能介绍与署名。
-4. 同步把上述摘要条目的 `verified`/`community` 数组更新进根目录 [`registry.json`](registry.json) 的 **`community`** 列表中（社区 PR 请固定填写 `"tier": "community"`；`"verified"` 分区仅由维护者在深入代码审计后调入）。
+4. 运行 `node scripts/build-registry.mjs` 自动将 `verified/` 与 `community/` 汇总生成根目录 [`registry.json`](registry.json)（社区 PR 请固定填写 `"tier": "community"`；`"verified"` 分区仅由维护者在深入代码审计后调入）。
 5. **【强烈建议 / 必做】给你的插件 GitHub 仓库打上 Topic 标签：`dsh-ustc-campus-plugin`**（注意是**单数 `plugin`**，非 `plugins`）：
    - 网页操作：打开你自己的插件仓库首页右侧 **About → ⚙️ → Topics**，添加 **`dsh-ustc-campus-plugin`** 并保存。
    - 命令行操作：`gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`。

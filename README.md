@@ -12,7 +12,7 @@
 
 1. **Fork** 本仓库并克隆到本地，用你的 AI 编程工具打开仓库目录。
 2. 直接对 AI 说一句：**“把我的插件 `<你的 GitHub 仓库地址或插件名>` 加到插件市场”**。
-3. AI 会自动读取你的插件仓库生成 `plugins/<id>/manifest.json` 与独立 `README.md`、更新 `registry.json` 与本页列表并跑通 `node scripts/validate.mjs`，你确认无误后提交 PR 即可。
+3. AI 会自动读取你的插件仓库，在 **`community/<id>/`** 下生成 `manifest.json` 与独立 `README.md`，汇总更新 `registry.json` 与本页列表并跑通 `node scripts/validate.mjs`，你确认无误后提交 PR 即可。
 
 > [!IMPORTANT]
 > **请务必给你的插件仓库打上 GitHub Topic：`dsh-ustc-campus-plugin`**（注意是单数 `plugin`，不是 `plugins`）！
@@ -20,11 +20,13 @@
 
 ---
 
-## 插件分级说明
+## 插件分级说明（目录即分层）
 
-1. **内置模块（Builtin）**：已直接内置于 `dsh-ustc-campus` 主插件的基础校园能力，无需单独安装。
-2. **作者已审核（Verified）**：由主工作台维护者进行过代码审计与基础实测的独立插件。
-3. **社区自荐 · 未审核（Community）**：社区开发者通过 PR 自主提交收录的插件。维护者仅作基本格式与合规初筛，**未做逐行安全审计**，安装前请自行查看源码与 README。
+本仓库在顶层目录中直接按信任层级划分为三个文件夹，GitHub 首页即可一眼看清分级：
+
+1. **[`builtin/`](builtin/) — 内置模块（Builtin）**：已直接内置于 `dsh-ustc-campus` 主插件的基础校园能力，无需单独安装。
+2. **[`verified/`](verified/) — 作者已审核（Verified）**：由主工作台维护者进行过代码审计与基础实测的独立插件（外部 PR 不可直接合入此目录）。
+3. **[`community/`](community/) — 社区自荐 · 未审核（Community）**：社区开发者通过 PR 自主提交收录的插件（只能新增至 `community/<id>/`）。维护者仅作基本格式与合规初筛，**未做逐行安全审计**，安装前请自行查看源码与 README。
 4. **GitHub 发现（Topic: `dsh-ustc-campus-plugin`）**：任何公开 GitHub 仓库只要打上 **`dsh-ustc-campus-plugin`** Topic，就会被本仓库定时工作流（[`tagged.yml`](.github/workflows/tagged.yml)）自动索引到 [`tagged.json`](tagged.json)，并在主工作台「插件 → GitHub 发现」展示（均标为未审核）。
 
 ---
@@ -50,7 +52,7 @@
 
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
-| **NotifAI 全校公开通知** (`dsh-ustc-notifai`) | 聚合全校 137 个公开来源通知与北京时间截止日，本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具 | 资讯 | [独立仓库](https://github.com/TwinJades/dsh-ustc-notifai) · [插件说明](plugins/dsh-ustc-notifai/README.md) |
+| **NotifAI 全校公开通知** (`dsh-ustc-notifai`) | 聚合全校 137 个公开来源通知与北京时间截止日，本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具 | 资讯 | [独立仓库](https://github.com/TwinJades/dsh-ustc-notifai) · [插件说明](verified/dsh-ustc-notifai/README.md) |
 
 ---
 

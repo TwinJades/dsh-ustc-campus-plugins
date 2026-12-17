@@ -15,14 +15,14 @@
    - 自动提取并生成以下字段：`id`（取自 `package.json` 的 `name`）、`name`、`summary`、`author`、`repo`、`repoUrl`、`installUrl`、`readmeUrl`、`api`、`tab`。
    - 仅当目标仓库缺少中文展示名或无法可靠推断 `category` 时，再简短向用户确认，其余一律自动补全。
 2. **创建插件目录与文件**：
-   - 新建 `plugins/<id>/manifest.json`（严格符合 [`schema/plugin.schema.json`](schema/plugin.schema.json)）。
-   - 新建 `plugins/<id>/README.md`（保留原插件完整 README 与署名；如原 README 内有相对路径链接或图片，改写为指向原仓库的 `https://` 绝对链接，防止在目录页断链）。
+   - 在 `community/<id>/` 下新建 `manifest.json`（严格符合 [`schema/plugin.schema.json`](schema/plugin.schema.json)，`"tier"` 必须为 `"community"`）。
+   - 新建 `community/<id>/README.md`（保留原插件完整 README 与署名；如原 README 内有相对路径链接或图片，改写为指向原仓库的 `https://` 绝对链接，防止在目录页断链）。
 3. **同步更新根目录索引与展示页**：
-   - 将与 `plugins/<id>/manifest.json` **逐字段完全一致**的 JSON 对象追加到根目录 [`registry.json`](registry.json) 的 `"community"` 数组中。
+   - 运行 `node scripts/build-registry.mjs` 自动根据 `verified/` 与 `community/` 生成根目录 [`registry.json`](registry.json)（确保新增条目只进入 `"community"` 数组，且与 `community/<id>/manifest.json` 逐字段全等）。
    - 更新根目录 [`README.md`](README.md) 的「三、社区自荐 · 未审核（Community）」区块：如果当前仍是占位提示语，将其替换为标准 Markdown 表格并填入新插件行；如果已有表格，直接追加一行。
 4. **运行强制校验**：
-   - 在仓库根目录执行 `node scripts/validate.mjs`。
-   - 必须看到 `Validated N plugin(s) cleanly.` 且退出码为 `0` 后才能收尾。
+   - 在仓库根目录先后执行 `node scripts/build-registry.mjs` 与 `node scripts/validate.mjs`。
+   - 必须看到 `Validated N plugin(s) cleanly (...).` 且退出码为 `0` 后才能收尾。
 5. **分支与 Topic 交付检查（必做）**：
    - 在基于 `main` 新拉取的短期分支（如 `feat/add-<id>`）提交改动，按 GitHub Flow 发起 Fork PR。
    - **必须提醒作者**到**自己的插件仓库主页** **About → Topics** 添加 GitHub Topic **`dsh-ustc-campus-plugin`**（注意是单数 `plugin`，非 `plugins`）；若当前环境拥有该插件仓库的 `gh` 写权限且用户同意，也可主动协助运行 `gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`，确保自动发现能检测到它。
@@ -31,11 +31,11 @@
 
 ## 二、写死的硬规则（Hard Rules，严禁违反）
 
-1. **社区 PR 固定归入 `community` 分区**：
-   - 新增插件的 `tier` 字段必须写死为 `"community"`，且只能添加到 `registry.json` 的 `"community"` 数组与 `README.md` 的「社区自荐」区。
-   - **禁止修改** `verified` 分区、`plugins/` 下他人已有的目录、`tagged.json`、`schema/`、`scripts/` 以及 `.github/workflows/`。
+1. **社区 PR 固定归入 `community/` 目录**：
+   - 新增插件必须放在 `community/<id>/` 下，`tier` 字段写死为 `"community"`，且只能添加到 `registry.json` 的 `"community"` 数组与 `README.md` 的「社区自荐」区。
+   - **禁止修改** `builtin/`、`verified/`（包括其中已有插件目录）、`community/` 下他人已有的目录、`tagged.json`、`schema/`、`scripts/` 以及 `.github/workflows/`。
 2. **ID 与目录命名强一致**：
-   - 目录名 `plugins/<id>/`、`manifest.json` 的 `id`、原插件 `package.json` 的 `name` 三者必须完全一致。
+   - 目录名 `community/<id>/`、`manifest.json` 的 `id`、原插件 `package.json` 的 `name` 三者必须完全一致。
    - 匹配正则 `^[a-z0-9][a-z0-9-]{1,47}$`（仅小写字母、数字和短横线，长度 2–48）。
    - 不得与已有插件重名，也不得占用主工作台保留 ID：`agenda`、`feed`、`services`、`plugins`、`campus`、`ustc-campus`、`core`、`builtin`、`system`。
 3. **Schema 严格校验（`additionalProperties: false`）**：
