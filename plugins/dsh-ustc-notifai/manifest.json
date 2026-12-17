@@ -1,0 +1,14 @@
+{
+  "id": "dsh-ustc-notifai",
+  "name": "NotifAI 全校公开通知",
+  "summary": "聚合全校 137 个公开来源通知与北京时间截止日，支持本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具。",
+  "tier": "verified",
+  "category": "资讯",
+  "author": "TwinJades / NotifAI-USTC",
+  "repo": "TwinJades/dsh-ustc-notifai",
+  "repoUrl": "https://github.com/TwinJades/dsh-ustc-notifai",
+  "installUrl": "https://github.com/TwinJades/dsh-ustc-notifai",
+  "readmeUrl": "https://github.com/TwinJades/dsh-ustc-notifai#readme",
+  "api": "^1",
+  "tab": "notifai"
+}

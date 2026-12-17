@@ -1,0 +1,48 @@
+# 科大校园工作台 · 插件市场（`dsh-ustc-campus-plugins`）
+
+这里是 [**科大校园工作台（`dsh-ustc-campus`）**](https://github.com/TwinJades/dsh-ustc-campus) 的社区插件目录与发现仓库（架构设计参考 [`yetone/magpie`](https://github.com/yetone/magpie) 与 `magpie-community/plugins`）。
+
+所有扩展均作为**独立 DSH 插件**运行，在 DSH 桌面端 **「插件 → 添加插件」** 中粘贴插件仓库地址或 `.tgz` 路径即可安装；同时也可在「校园 → 插件」页直接浏览、检索和复制安装指令。
+
+---
+
+## 插件分级说明
+
+1. **内置模块（Builtin）**：已直接内置于 `dsh-ustc-campus` 主插件的基础校园能力，无需单独安装。
+2. **作者已审核（Verified）**：由主工作台维护者进行过代码审计与基础实测的独立插件。
+3. **社区自荐 · 未审核（Community）**：社区开发者通过 PR 自主提交收录的插件。维护者仅作基本格式与合规初筛，**未做逐行安全审计**，安装前请自行查看源码与 README。
+4. **GitHub 发现（Topic: `dsh-ustc-campus-plugin`）**：任何公开 GitHub 仓库只要打上 **`dsh-ustc-campus-plugin`** Topic，就会被本仓库定时工作流（[`tagged.yml`](.github/workflows/tagged.yml)）自动索引到 [`tagged.json`](tagged.json)，并在主工作台「插件 → GitHub 发现」展示（均标为未审核）。
+
+---
+
+## 一、内置模块（Builtin）
+
+以下能力已直接包含在 [`dsh-ustc-campus`](https://github.com/TwinJades/dsh-ustc-campus) 中：
+
+| 模块 | 能力摘要 |
+| --- | --- |
+| 日程与本地待办 | 北京时间周历、`.ics` 导入、本地待办与便笺、AI 综合日程规划 |
+| 校园资讯与推荐 | 25 个官方及校内公开资讯源、自定义订阅、本地兴趣画像排序 |
+| 教务与个人学业 | 课表同步、成绩与 GPA 查询、培养方案核算、近期考试安排 |
+| Blackboard 课程作业 | 当前学期课程与作业截止同步、提交状态核对与附件提交 |
+| 青春科大第二课堂 | 二课活动检索、五育学时、报名/取消与作品提交 |
+| 西区与高新图书馆 | 学习空间分类、实时占用查询与研讨室预约/取消 |
+| 校园班车时刻 | 各校区及高新/先研院/太湖路班车时刻、节假日年表与换乘建议 |
+| 也西书架与评课社区 | 公开课程资料检索与 USTC 评课社区公开评分和点评查询 |
+
+---
+
+## 二、作者已审核（Verified）
+
+| 插件 | 简介 | 分类 | 仓库与详情 |
+| --- | --- | --- | --- |
+| **NotifAI 全校公开通知** (`dsh-ustc-notifai`) | 聚合全校 137 个公开来源通知与北京时间截止日，本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具 | 资讯 | [独立仓库](https://github.com/TwinJades/dsh-ustc-notifai) · [插件说明](plugins/dsh-ustc-notifai/README.md) |
+
+---
+
+## 三、社区自荐 · 未审核（Community）
+
+> [!WARNING]
+> 本分区由社区开发者自行提报，仅经过基础格式与表面安全初筛，**未经完整代码审计**，安装前请务必自行核对源码。
+
+*暂无收录插件，欢迎提交第一个 PR！详见 [贡献与提报指南](CONTRIBUTING.md)。*

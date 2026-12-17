@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dsh-ustc-campus plugin manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "summary", "tier", "category", "author", "repo", "repoUrl", "installUrl", "api"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "tier": { "type": "string", "enum": ["verified", "community"] },
+    "category": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+    "repoUrl": { "type": "string", "pattern": "^https://" },
+    "installUrl": { "type": "string", "pattern": "^https://" },
+    "readmeUrl": { "type": "string", "pattern": "^https://" },
+    "api": { "type": "string", "pattern": "^\\^?\\d+(?:\\.\\d+)?$" },
+    "tab": { "type": ["string", "null"] }
+  }
+}
