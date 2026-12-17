@@ -14,7 +14,7 @@
 在 DSH 桌面端进入 **「插件 → 添加插件」**，粘贴本仓库网址或下载 Releases 中的 `.tgz` 安装包路径：
 
 ```text
-https://github.com/TwinJades/dsh-ustc-notifai
+https://github.com/Enthusjast/dsh-ustc-notifai
 ```
 
 - **配合 `dsh-ustc-campus`（推荐）**：安装并启用后，工作台左侧导航栏会自动出现 **NotifAI** 页签，共享明暗主题、8 套 MD3 配色、兴趣画像与日程待办联动。
@@ -24,4 +24,4 @@ https://github.com/TwinJades/dsh-ustc-notifai
 
 - 上游公开通知数据源由中国科大少年班学院 25 级 **崔俊熙、雷章越、杜思成** 维护的 [**NotifAI**](https://github.com/NotifAI-USTC/NotifAI) 项目提供。
 - 本插件与 NotifAI 上游接口保持严格隐私边界：搜索词、学习反馈、学号、Cookie 与个人画像绝不发给上游服务器。
-- 本插件原为 `dsh-ustc-campus` 内置模块，自 `1.0.0-beta.1` 起独立拆分，**当前暂未附加开源许可证**，待与 NotifAI 团队对接并完成仓库权限交接后，由原团队自主选定并补充许可证。
+- 本插件原为 `dsh-ustc-campus` 内置模块，自 `1.0.0-beta.1` 起独立拆分并移交至 [`Enthusjast/dsh-ustc-notifai`](https://github.com/Enthusjast/dsh-ustc-notifai)，仓库暂未预置许可证，交由 NotifAI 原团队自主选定并维护。
