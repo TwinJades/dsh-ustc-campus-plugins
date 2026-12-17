@@ -6,6 +6,16 @@
 
 ---
 
+## 快速提报（Fork 后让 AI 自动完成）
+
+本仓库内置了 [`AGENTS.md`](AGENTS.md)，已写好清单格式、Schema 校验与安全红线：
+
+1. **Fork** 本仓库并克隆到本地，用你的 AI 编程工具打开仓库目录。
+2. 直接对 AI 说一句：**“把我的插件 `<你的 GitHub 仓库地址或插件名>` 加到插件市场”**。
+3. AI 会自动读取你的插件仓库生成 `plugins/<id>/manifest.json` 与独立 `README.md`、更新 `registry.json` 与本页列表并跑通 `node scripts/validate.mjs`，你确认无误后提交 PR 即可。
+
+---
+
 ## 插件分级说明
 
 1. **内置模块（Builtin）**：已直接内置于 `dsh-ustc-campus` 主插件的基础校园能力，无需单独安装。
