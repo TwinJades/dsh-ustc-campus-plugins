@@ -38,6 +38,7 @@
 ## 二、开发接口与前端协作建议
 
 - **完整后端/前端扩展开发文档**：请阅读主仓库的 [`docs/plugin-development.md`](https://github.com/TwinJades/dsh-ustc-campus/blob/work/campus-100-beta1/docs/plugin-development.md)。
+- **发布建议（避免 `pnpm allowBuilds` 拦截）**：建议通过 `npm pack` 将构建产物（如 `lib/client.js`）打包为 `.tgz` 并附在 GitHub Release（工作台一键安装会优先下载并校验 Release `.tgz`，无需运行构建脚本）；如果仓库内已提交构建产物，建议在 `package.json` 使用 `prepack` 而非 `prepare` 脚本，否则直接从 Git URL 安装时会被 DSH 的 `pnpm` 构建白名单拦截。
 - **核心安全红线**：主工作台的 `school.mjs`（统一身份认证、凭据库、Cookie 与浏览器页面）保持核心黑盒，不向外部插件开放。
 - **建议配合使用的前端 Skill**（保持工程质量与 Material Design 3 体验一致）：
   - **Google Chrome `modern-web-guidance`**：<https://github.com/GoogleChrome/modern-web-guidance>

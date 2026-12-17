@@ -52,7 +52,7 @@
 
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
-| **NotifAI 全校公开通知** (`dsh-ustc-notifai`) | 聚合全校 137 个公开来源通知与北京时间截止日，本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具 | 资讯 | [独立仓库](https://github.com/TwinJades/dsh-ustc-notifai) · [插件说明](verified/dsh-ustc-notifai/README.md) |
+| **NotifAI 全校公开通知** (`dsh-ustc-notifai`) | 聚合全校 137 个公开来源通知与北京时间截止日，本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具 | 资讯 | [独立仓库](https://github.com/Enthusjast/dsh-ustc-notifai) · [插件说明](verified/dsh-ustc-notifai/README.md) |
 
 ---
 
