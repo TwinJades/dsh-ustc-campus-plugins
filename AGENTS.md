@@ -23,9 +23,9 @@
 4. **运行强制校验**：
    - 在仓库根目录执行 `node scripts/validate.mjs`。
    - 必须看到 `Validated N plugin(s) cleanly.` 且退出码为 `0` 后才能收尾。
-5. **分支与 PR 交付提示**：
-   - 在新拉取的分支（如 `feat/add-<id>`）提交改动，方便发起 Fork PR。
-   - 输出清晰的 PR 摘要，并提醒作者到**自己的插件仓库主页**添加 GitHub Topic `dsh-ustc-campus-plugin`，以便主工作台「GitHub 发现」同步识别。
+5. **分支与 Topic 交付检查（必做）**：
+   - 在基于 `main` 新拉取的短期分支（如 `feat/add-<id>`）提交改动，按 GitHub Flow 发起 Fork PR。
+   - **必须提醒作者**到**自己的插件仓库主页** **About → Topics** 添加 GitHub Topic **`dsh-ustc-campus-plugin`**（注意是单数 `plugin`，非 `plugins`）；若当前环境拥有该插件仓库的 `gh` 写权限且用户同意，也可主动协助运行 `gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`，确保自动发现能检测到它。
 
 ---
 
@@ -69,4 +69,14 @@
 3. 编写客户端界面时，建议配合以下两个前端规范 Skill 以保持与主工作台一致的工程质量与 Material Design 3 体验：
    - Google Chrome `modern-web-guidance`：<https://github.com/GoogleChrome/modern-web-guidance>
    - Material Design 3（`material-3`）：<https://github.com/hamen/material-3-skill>
-4. 插件独立仓库完成并推送到 GitHub（且添加 Topic `dsh-ustc-campus-plugin`）后，再回到本仓库执行「一键提报流程」完成收录 PR。
+4. 插件独立仓库完成并推送到 GitHub（且添加 Topic **`dsh-ustc-campus-plugin`**）后，再回到本仓库执行「一键提报流程」完成收录 PR。
+
+---
+
+## 四、Git 分支规范（GitHub Flow）
+
+本仓库采用标准 **GitHub Flow**：
+
+1. `main` 为唯一长期主干，始终保持 `node scripts/validate.mjs` 校验通过并可直接用于工作台索引。
+2. 所有修改一律从 `main` 拉取短期分支（如 `feat/add-<id>`、`fix/...`、`docs/...`），禁止向公共主分支直接推送未经校验的改动。
+3. 通过 `node scripts/validate.mjs` 后以 PR 合入 `main`，合并后删除短期分支。

@@ -8,11 +8,15 @@
 
 ## 快速提报（Fork 后让 AI 自动完成）
 
-本仓库内置了 [`AGENTS.md`](AGENTS.md)，已写好清单格式、Schema 校验与安全红线：
+本仓库内置了 [`AGENTS.md`](AGENTS.md)，已写好清单格式、Schema 校验与安全红线，日常协作遵循 **GitHub Flow**（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md#三分支与协作规范github-flow)）：
 
 1. **Fork** 本仓库并克隆到本地，用你的 AI 编程工具打开仓库目录。
 2. 直接对 AI 说一句：**“把我的插件 `<你的 GitHub 仓库地址或插件名>` 加到插件市场”**。
 3. AI 会自动读取你的插件仓库生成 `plugins/<id>/manifest.json` 与独立 `README.md`、更新 `registry.json` 与本页列表并跑通 `node scripts/validate.mjs`，你确认无误后提交 PR 即可。
+
+> [!IMPORTANT]
+> **请务必给你的插件仓库打上 GitHub Topic：`dsh-ustc-campus-plugin`**（注意是单数 `plugin`，不是 `plugins`）！
+> 到你自己插件仓库的 GitHub 主页右侧 **About → ⚙️ → Topics** 填入 `dsh-ustc-campus-plugin`（或运行 `gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`）。打上该标签后，即使 PR 还在审核或暂未提交市场清单，本仓库定时扫描与主工作台「插件 → GitHub 发现」也能自动检测到你的插件。
 
 ---
 

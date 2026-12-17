@@ -27,8 +27,11 @@
      ```
    - `README.md`：**直接放入你插件自己的完整 `README.md`**，保留安装方式、功能介绍与署名。
 4. 同步把上述摘要条目的 `verified`/`community` 数组更新进根目录 [`registry.json`](registry.json) 的 **`community`** 列表中（社区 PR 请固定填写 `"tier": "community"`；`"verified"` 分区仅由维护者在深入代码审计后调入）。
-5. 建议也在你自己的插件仓库添加 GitHub Topic **`dsh-ustc-campus-plugin`**。
-6. 提报 PR。通过自动化脚本 `node scripts/validate.mjs` 校验且维护者粗略复核无明显安全风险后，即可合并！
+5. **【强烈建议 / 必做】给你的插件 GitHub 仓库打上 Topic 标签：`dsh-ustc-campus-plugin`**（注意是**单数 `plugin`**，非 `plugins`）：
+   - 网页操作：打开你自己的插件仓库首页右侧 **About → ⚙️ → Topics**，添加 **`dsh-ustc-campus-plugin`** 并保存。
+   - 命令行操作：`gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`。
+   - 这样定时发现工作流（`tagged.yml`）与校园工作台「插件 → GitHub 发现」即可实时自动检测到你的插件，无需等待人工索引。
+6. 提报 PR（从你的 Fork 分支向本仓库 `main` 发起）。通过自动化脚本 `node scripts/validate.mjs` 校验且维护者粗略复核无明显安全风险后，即可合并！
 
 ---
 
@@ -42,3 +45,13 @@
   - **Material Design 3 (`material-3`)**：<https://github.com/hamen/material-3-skill>
     `npx skills add hamen/material-3-skill --skill material-3 -y`
 - **设计共创欢迎**：非常欢迎大家为主工作台或新插件提出更好的视觉风格、排版方案甚至整体界面重设计建议，也欢迎结合审美强的模型（如 Claude Opus 5.5 等）一起打造更漂亮的校园工作台！
+
+---
+
+## 三、分支与协作规范（GitHub Flow）
+
+本仓库采用标准 **GitHub Flow**：
+
+1. **`main` 是唯一长期主分支**：始终保持 `node scripts/validate.mjs` 校验通过、可直接被校园工作台客户端拉取索引的稳定状态。
+2. **从 `main` 拉取短期分支**：任何新增插件收录、修改清单或完善文档，都先基于最新 `main` 创建功能/修复分支（如 `feat/add-<plugin-id>`、`fix/...`、`docs/...`）。
+3. **提 PR 合并后删除分支**：完成改动并本地跑通 `node scripts/validate.mjs` 后向 `main` 发起 PR；CI 校验与维护者审核通过并合入 `main` 后，删除该短期分支。
