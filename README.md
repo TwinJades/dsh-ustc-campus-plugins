@@ -25,9 +25,10 @@
 本仓库在顶层目录中直接按信任层级划分为三个文件夹，GitHub 首页即可一眼看清分级：
 
 1. **[`builtin/`](builtin/) — 内置模块（Builtin）**：已直接内置于 `dsh-ustc-campus` 主插件的基础校园能力，无需单独安装。
-2. **[`verified/`](verified/) — 作者已审核（Verified）**：由主工作台维护者进行过代码审计与基础实测的独立插件（外部 PR 不可直接合入此目录）。
-3. **[`community/`](community/) — 社区自荐 · 未审核（Community）**：社区开发者通过 PR 自主提交收录的插件（只能新增至 `community/<id>/`）。维护者仅作基本格式与合规初筛，**未做逐行安全审计**，安装前请自行查看源码与 README。
+2. **[`verified/`](verified/) — 作者已审核（Verified）**：由主工作台维护者进行过代码审计与基础实测，并**在清单中钉死已审计版本的 `.tgz` 下载地址与 `SHA-256` 哈希**的独立插件（外部 PR 不可直接合入此目录；升级版本需提交 diff 审核 PR，防止过审后上游悄悄替换包内容）。
+3. **[`community/`](community/) — 社区自荐 · 未审核（Community）**：社区开发者通过 PR 自主提交收录的插件（只能新增至 `community/<id>/`）。维护者仅作基本格式与合规初筛，**未做逐行安全审计**（支持可选填写 `tgzUrl` + `sha256` 锁定版本；未锁定时将安装作者仓库最新 Release `.tgz`），安装前请自行查看源码与 README。
 4. **GitHub 发现（Topic: `dsh-ustc-campus-plugin`）**：任何公开 GitHub 仓库只要打上 **`dsh-ustc-campus-plugin`** Topic，就会被本仓库定时工作流（[`tagged.yml`](.github/workflows/tagged.yml)）自动索引到 [`tagged.json`](tagged.json)，并在主工作台「插件 → GitHub 发现」展示（均标为未审核）。
+5. **紧急下架名单（[`blocked.json`](blocked.json)）**：若发现已收录插件存在后续投毒、窃取凭据或严重安全风险，维护者会立即将其从目录移除并写入 [`blocked.json`](blocked.json)，主工作台客户端将阻断新安装并提示已安装用户立刻卸载。
 
 ---
 

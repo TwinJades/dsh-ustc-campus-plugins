@@ -33,11 +33,11 @@
 
 1. **社区 PR 固定归入 `community/` 目录**：
    - 新增插件必须放在 `community/<id>/` 下，`tier` 字段写死为 `"community"`，且只能添加到 `registry.json` 的 `"community"` 数组与 `README.md` 的「社区自荐」区。
-   - **禁止修改** `builtin/`、`verified/`（包括其中已有插件目录）、`community/` 下他人已有的目录、`tagged.json`、`schema/`、`scripts/` 以及 `.github/workflows/`。
+   - **禁止修改** `builtin/`、`verified/`（包括其中已有插件目录）、`community/` 下他人已有的目录、`blocked.json`、`tagged.json`、`schema/`、`scripts/` 以及 `.github/workflows/`。
 2. **ID 与目录命名强一致**：
    - 目录名 `community/<id>/`、`manifest.json` 的 `id`、原插件 `package.json` 的 `name` 三者必须完全一致。
    - 匹配正则 `^[a-z0-9][a-z0-9-]{1,47}$`（仅小写字母、数字和短横线，长度 2–48）。
-   - 不得与已有插件重名，也不得占用主工作台保留 ID：`agenda`、`feed`、`services`、`plugins`、`campus`、`ustc-campus`、`core`、`builtin`、`system`。
+   - 不得与已有插件或主工作台保留 ID：`agenda`、`feed`、`services`、`plugins`、`campus`、`ustc-campus`、`core`、`builtin`、`system` 冲突，也不得提交已被 `blocked.json` 封禁的插件。
 3. **Schema 严格校验（`additionalProperties: false`）**：
    - 不得在 `manifest.json` 中添加 [`schema/plugin.schema.json`](schema/plugin.schema.json) 未定义的额外字段。
    - **必填字段**：
@@ -51,7 +51,7 @@
      - `repoUrl`：插件源码仓库 `https://` 地址。
      - `installUrl`：供 DSH 安装的 `https://` 地址。
      - `api`：兼容的 Campus Plugin API 版本范围，匹配 `^\^?\d+(?:\.\d+)?$`（对接 v1 写 `"^1"`）。
-   - **可选字段**：`readmeUrl`（`https://` 地址）、`tab`（注册的顶层 Tab ID，无顶层 Tab 可写 `null` 或省略）。
+   - **可选字段**：`readmeUrl`（`https://` 地址）、`tab`（注册的顶层 Tab ID，无顶层 Tab 时省略即可）、`version`、`tgzUrl`（GitHub Releases `.tgz` `https://` 地址）与 `sha256`（64 位小写十六进制；`community` 设置 `tgzUrl` 或 `sha256` 时两者必须成对出现，`verified` 则强制三项齐备）。
    - **URL 安全规则**：所有 `https://` 链接不得嵌入用户名或密码（如 `https://user:pass@...`）。
 4. **`registry.json` 与 `manifest.json` 必须全等**：
    - [`scripts/validate.mjs`](scripts/validate.mjs) 使用 `assert.deepEqual` 对比两者对象结构与字段值，任何偏差都会导致 CI 失败。

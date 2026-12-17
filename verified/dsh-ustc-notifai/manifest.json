@@ -9,6 +9,9 @@
   "repoUrl": "https://github.com/Enthusjast/dsh-ustc-notifai",
   "installUrl": "https://github.com/Enthusjast/dsh-ustc-notifai",
   "readmeUrl": "https://github.com/Enthusjast/dsh-ustc-notifai#readme",
+  "version": "1.0.0-beta.1",
+  "tgzUrl": "https://github.com/Enthusjast/dsh-ustc-notifai/releases/download/v1.0.0-beta.1/dsh-ustc-notifai-1.0.0-beta.1.tgz",
+  "sha256": "e2863a661f4d6b99459213fd6cb6d4eea051518bbd9cb78935910cf30bbe5d02",
   "api": "^1",
   "tab": "notifai"
 }

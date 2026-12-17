@@ -15,7 +15,10 @@
     "repoUrl": { "type": "string", "pattern": "^https://" },
     "installUrl": { "type": "string", "pattern": "^https://" },
     "readmeUrl": { "type": "string", "pattern": "^https://" },
+    "version": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "tgzUrl": { "type": "string", "pattern": "^https://" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "api": { "type": "string", "pattern": "^\\^?\\d+(?:\\.\\d+)?$" },
-    "tab": { "type": ["string", "null"] }
+    "tab": { "type": "string", "minLength": 1, "maxLength": 48 }
   }
 }

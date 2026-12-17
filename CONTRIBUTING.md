@@ -25,8 +25,9 @@
        "tab": "optional-tab-id"
      }
      ```
+     - 若你已在 GitHub Releases 发布了 `.tgz` 并希望锁定版本防篡改，可额外附带成对的 `version`、`tgzUrl` 与 `sha256`（64 位小写十六进制）；`verified/` 分区强制要求此三项，作者发新版时通过 PR 更新这三项并审核版本差异即可。
    - `README.md`：**直接放入你插件自己的完整 `README.md`**，保留安装方式、功能介绍与署名。
-4. 运行 `node scripts/build-registry.mjs` 自动将 `verified/` 与 `community/` 汇总生成根目录 [`registry.json`](registry.json)（社区 PR 请固定填写 `"tier": "community"`；`"verified"` 分区仅由维护者在深入代码审计后调入）。
+4. 运行 `node scripts/build-registry.mjs` 自动将 `verified/`、`community/` 与 [`blocked.json`](blocked.json) 汇总生成根目录 [`registry.json`](registry.json)（社区 PR 请固定填写 `"tier": "community"`；`"verified"` 分区仅由维护者在深入代码审计后调入）。
 5. **【强烈建议 / 必做】给你的插件 GitHub 仓库打上 Topic 标签：`dsh-ustc-campus-plugin`**（注意是**单数 `plugin`**，非 `plugins`）：
    - 网页操作：打开你自己的插件仓库首页右侧 **About → ⚙️ → Topics**，添加 **`dsh-ustc-campus-plugin`** 并保存。
    - 命令行操作：`gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`。

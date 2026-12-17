@@ -28,11 +28,22 @@ function readTier(tier) {
   return items;
 }
 
+function readBlocked() {
+  const blockedPath = join(ROOT, 'blocked.json');
+  if (!existsSync(blockedPath)) return [];
+  const parsed = JSON.parse(readFileSync(blockedPath, 'utf8'));
+  if (!Array.isArray(parsed)) {
+    throw new Error('blocked.json must be a JSON array');
+  }
+  return parsed;
+}
+
 const registry = {
   version: 1,
   verified: readTier('verified'),
-  community: readTier('community')
+  community: readTier('community'),
+  blocked: readBlocked()
 };
 
 writeFileSync(join(ROOT, 'registry.json'), `${JSON.stringify(registry, null, 2)}\n`, 'utf8');
-console.log(`Built registry.json cleanly (${registry.verified.length} verified, ${registry.community.length} community).`);
+console.log(`Built registry.json cleanly (${registry.verified.length} verified, ${registry.community.length} community, ${registry.blocked.length} blocked).`);

@@ -6,6 +6,12 @@ const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,47}$/;
 const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const API_RE = /^\^?\d+(?:\.\d+)?$/;
+const SHA256_RE = /^[0-9a-f]{64}$/;
+const ALLOWED_TGZ_HOSTS = new Set([
+  'github.com',
+  'release-assets.githubusercontent.com',
+  'objects.githubusercontent.com'
+]);
 
 function assertHttps(value, label) {
   assert.equal(typeof value, 'string', `${label} must be a string`);
@@ -13,6 +19,30 @@ function assertHttps(value, label) {
   assert.equal(u.protocol, 'https:', `${label} must use https://`);
   assert.equal(u.username, '', `${label} must not embed credentials`);
   assert.equal(u.password, '', `${label} must not embed credentials`);
+  return u;
+}
+
+function assertValidPinning(entry, tier) {
+  const hasTgz = entry.tgzUrl != null;
+  const hasSha = entry.sha256 != null;
+  if (tier === 'verified') {
+    assert.ok(typeof entry.version === 'string' && entry.version.trim() && entry.version.length <= 64, 'verified manifest requires version');
+    assert.ok(hasTgz, 'verified manifest requires tgzUrl');
+    assert.ok(hasSha, 'verified manifest requires sha256');
+  } else if (hasTgz || hasSha) {
+    assert.ok(hasTgz && hasSha, 'community manifest setting either tgzUrl or sha256 must set both');
+  }
+  if (entry.version != null) {
+    assert.ok(typeof entry.version === 'string' && entry.version.trim() && entry.version.length <= 64, 'invalid version');
+  }
+  if (hasTgz) {
+    const u = assertHttps(entry.tgzUrl, 'tgzUrl');
+    assert.ok(ALLOWED_TGZ_HOSTS.has(u.hostname.toLowerCase()), `tgzUrl host not allowed: ${u.hostname}`);
+    assert.ok(u.pathname.toLowerCase().endsWith('.tgz'), 'tgzUrl must end with .tgz');
+  }
+  if (hasSha) {
+    assert.match(entry.sha256 ?? '', SHA256_RE, `invalid sha256 (must be 64 lowercase hex chars): ${entry.sha256}`);
+  }
 }
 
 function validateManifest(entry, expectedDirId = null, expectedTier = null) {
@@ -29,18 +59,31 @@ function validateManifest(entry, expectedDirId = null, expectedTier = null) {
   assertHttps(entry.repoUrl, 'repoUrl');
   assertHttps(entry.installUrl, 'installUrl');
   if (entry.readmeUrl != null) assertHttps(entry.readmeUrl, 'readmeUrl');
+  assertValidPinning(entry, expectedTier ?? entry.tier);
   assert.match(entry.api ?? '', API_RE, `invalid api range: ${entry.api}`);
 }
 
-for (const tierReadme of ['builtin/README.md', 'verified/README.md', 'community/README.md']) {
-  assert.equal(existsSync(join(ROOT, tierReadme)), true, `missing ${tierReadme}`);
+for (const requiredFile of ['builtin/README.md', 'verified/README.md', 'community/README.md', 'blocked.json']) {
+  assert.equal(existsSync(join(ROOT, requiredFile)), true, `missing ${requiredFile}`);
 }
 assert.equal(existsSync(join(ROOT, 'plugins')), false, 'legacy plugins/ directory must not exist; use verified/ or community/');
+
+const blockedList = JSON.parse(readFileSync(join(ROOT, 'blocked.json'), 'utf8'));
+assert.ok(Array.isArray(blockedList), 'blocked.json must be an array');
+const blockedIds = new Set();
+for (const item of blockedList) {
+  assert.ok(item && typeof item === 'object' && !Array.isArray(item), 'blocked item must be an object');
+  assert.match(item.id ?? '', ID_RE, `invalid blocked id: ${item.id}`);
+  assert.ok(typeof item.reason === 'string' && item.reason.trim() && item.reason.length <= 240, `invalid blocked reason for ${item.id}`);
+  assert.equal(blockedIds.has(item.id), false, `duplicate id in blocked.json: ${item.id}`);
+  blockedIds.add(item.id);
+}
 
 const registry = JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'));
 assert.equal(registry.version, 1, 'registry.version must be 1');
 assert.ok(Array.isArray(registry.verified), 'registry.verified must be an array');
 assert.ok(Array.isArray(registry.community), 'registry.community must be an array');
+assert.deepEqual(registry.blocked ?? [], blockedList, 'registry.json blocked list must match blocked.json');
 
 const seenIds = new Set();
 const registryByTier = {
@@ -51,6 +94,7 @@ const registryByTier = {
 for (const tier of ['verified', 'community']) {
   for (const entry of registry[tier]) {
     validateManifest(entry, null, tier);
+    assert.equal(blockedIds.has(entry.id), false, `blocked plugin ${entry.id} must not stay in registry.${tier}`);
     assert.equal(seenIds.has(entry.id), false, `duplicate id in registry: ${entry.id}`);
     seenIds.add(entry.id);
     registryByTier[tier].set(entry.id, entry);
@@ -68,6 +112,7 @@ function validateTierDirectory(tier) {
     assert.equal(existsSync(readmePath), true, `missing ${tier}/${dir.name}/README.md`);
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     validateManifest(manifest, dir.name, tier);
+    assert.equal(blockedIds.has(manifest.id), false, `blocked plugin ${manifest.id} must be removed from ${tier}/`);
     assert.deepEqual(
       registryByTier[tier].get(manifest.id),
       manifest,
