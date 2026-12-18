@@ -23,9 +23,10 @@
 4. **运行强制校验**：
    - 在仓库根目录先后执行 `node scripts/build-registry.mjs` 与 `node scripts/validate.mjs`。
    - 必须看到 `Validated N plugin(s) cleanly (...).` 且退出码为 `0` 后才能收尾。
-5. **分支与 Topic 交付检查（必做）**：
+5. **分支、Topic 与联动提醒（必做）**：
    - 在基于 `main` 新拉取的短期分支（如 `feat/add-<id>`）提交改动，按 GitHub Flow 发起 Fork PR。
    - **必须提醒作者**到**自己的插件仓库主页** **About → Topics** 添加 GitHub Topic **`dsh-ustc-campus-plugin`**（注意是单数 `plugin`，非 `plugins`）；若当前环境拥有该插件仓库的 `gh` 写权限且用户同意，也可主动协助运行 `gh repo edit <owner/repo> --add-topic dsh-ustc-campus-plugin`，确保自动发现能检测到它。
+   - **联动状态自查（不阻塞提报）**：顺手检查目标插件是否已接入 `ustcCampusExt` 或 `dsh-ustc-campus.ui.v1`。若插件目前为纯独立运行，**不要阻塞收录**，但在交付回复中结合其功能简要告知作者 [`CONTRIBUTING.md`](CONTRIBUTING.md#二与主工作台的联动能力速查campus-plugin-api-v1) 中有哪些可选联动点（如只读课表/考试、周历日程源、本地待办、工作台页签/卡片等）。
 
 ---
 
@@ -62,14 +63,33 @@
 
 ---
 
-## 三、如果用户想“从零开发一个新插件再提报”
+## 三、开发新插件或为现有插件接入工作台联动
 
-1. 先引导其参考主工作台开发文档：[`docs/plugin-development.md`](https://github.com/TwinJades/dsh-ustc-campus/blob/work/campus-100-beta1/docs/plugin-development.md)。
-2. 插件源码应建在**作者自己的独立 GitHub 仓库**中（切勿把插件业务代码写进本市场仓库）。
-3. 编写客户端界面时，建议配合以下两个前端规范 Skill 以保持与主工作台一致的工程质量与 Material Design 3 体验（此时应该询问用户对于前端风格的意见，不愿意前端风格一致也完全接受）：
+编写新插件或为现有插件接入主工作台时，Agent **应先逐项评估以下 Campus Plugin API v1 联动点**，主动向用户推荐与插件场景匹配的**可选增强（优雅降级）**方案，同时确保未安装主工作台时插件仍可作为独立 DSH 插件正常使用：
+
+### Agent 必查联动点速查表
+
+| 域 | 入口 / 方法 | 用途与注意点 |
+| --- | --- | --- |
+| 后端插件注册 | `ustcCampusExt.registerPlugin(manifest, setup)` | 通过 `ctx.inject(['ustcCampusExt'], ...)` 可选注入；`setup(api)` 内用 `onDispose` / `contribute` 管理生命周期 |
+| 只读校务数据 | `ustcCampusExt.schoolData`: `timetable`、`exams`、`grades`、`gradeTerms`、`trainingPlan`、`bbCourses`、`bbAssignments`、`youthActivities`、`youthDetail`、`youthCredits`、`transit` | 只读查询课表、考试、成绩、培养方案、Blackboard、二课与校车时刻 |
+| 本地日程与待办 | `ustcCampusExt.localAgenda`: `mutateItem`、`findItems`、`findTodo`、`revision`、`onChange` | 读写本地待办、便笺与活动（`id` 建议带插件专属前缀） |
+| 外部周历日程源 | `ustcCampusExt.agendaSources.register({ id, label, requiresSchoolAccount, maxAge, load })` | 自动同步进工作台周历与 AI 综合日程工具 `campus_agenda` |
+| 自定义资讯源 | `ustcCampusExt.feedSources.register({ id, label, category, kind, maxAge, load })` | 自动接入「资讯」页筛选、收藏与排序 |
+| 本地推荐画像 | `ustcCampusExt.profile`: `read`、`rank`、`filterVisible`、`version`、`recordFeedback`、`recordSearch`、`getRecommendationContext`、`registerSourceLabels`、`allSourceLabels` | 读写脱敏画像、复用推荐排序并上报反馈与来源中文名 |
+| 账号非敏感生命周期 | `ustcCampusExt.account`: `status`、`currentEpoch`、`onVerified`、`onRecovered`、`onInvalidated`、`onBeforeReplace` | 退出/换号/热更新时清理插件个人缓存 |
+| 前端工作台 UI | `globalThis[Symbol.for('dsh-ustc-campus.ui.v1')]`: `registerTab`、`registerServiceCard`、`registerQuickLink`、`registerDeepLink`、`dispatchDeepLink` | 新增顶层 Tab（需同步 `manifest.json` 的 `tab`）、校务页卡片（`area: 'main' \| 'aside'`）、常用网站入口、`/ext/<pluginId>/...` 深链；自动包裹 `PluginErrorBoundary` 并共享 `kit` 与主题上下文 |
+| **禁止依赖（不开放）** | `school.mjs`、凭据库、Cookie、MFA、`withSchoolRequest` / `withSchoolPage`；日程页「更多选项」菜单与右侧叠卡 | 属于宿主核心黑盒或无插槽区域，严禁访问或绕过 |
+
+### 开发流程
+
+1. 先参考 [`CONTRIBUTING.md`](CONTRIBUTING.md#二与主工作台的联动能力速查campus-plugin-api-v1)（联动示例与发布建议）以及主工作台开发文档：[`docs/plugin-development.md`](https://github.com/TwinJades/dsh-ustc-campus/blob/work/campus-100-beta1/docs/plugin-development.md)。
+2. 动手前先根据插件定位向用户列出建议接入的联动点（例如学习/刷题类可考虑 `schoolData.timetable` + `schoolData.exams` + `agendaSources.register` + `registerTab`/`registerServiceCard`），经用户确认后以**可选注入、优雅降级**方式实现。
+3. 插件源码应建在**作者自己的独立 GitHub 仓库**中（切勿把插件业务代码写进本市场仓库）。
+4. 编写客户端界面时，建议配合以下两个前端规范 Skill 以保持与主工作台一致的工程质量与 Material Design 3 体验（此时应该询问用户对于前端风格的意见，不愿意前端风格一致也完全接受）：
    - Google Chrome `modern-web-guidance`：<https://github.com/GoogleChrome/modern-web-guidance>
    - Material Design 3（`material-3`）：<https://github.com/hamen/material-3-skill>
-4. 插件独立仓库完成并推送到 GitHub（且添加 Topic **`dsh-ustc-campus-plugin`**）后，再回到本仓库执行「一键提报流程」完成收录 PR。
+5. 插件独立仓库完成并推送到 GitHub（且添加 Topic **`dsh-ustc-campus-plugin`**）后，再回到本仓库执行「一键提报流程」完成收录 PR（若已收录，提 PR 更新 `version` / `tgzUrl` / `sha256`、`tab` 与 `README.md`）。
 
 ---
 

@@ -36,11 +36,106 @@
 
 ---
 
-## 二、开发接口与前端协作建议
+## 二、与主工作台的联动能力速查（Campus Plugin API v1）
 
-- **完整后端/前端扩展开发文档**：请阅读主仓库的 [`docs/plugin-development.md`](https://github.com/TwinJades/dsh-ustc-campus/blob/work/campus-100-beta1/docs/plugin-development.md)。
+所有插件都建议采用**“可选增强 · 优雅降级”**设计：插件本身作为独立 DSH 插件运行，当检测到 `ustcCampusExt` 或 `dsh-ustc-campus.ui.v1` 存在时自动开启联动，主工作台未安装时仍可正常独立使用（完整示范见 [`Enthusjast/dsh-ustc-notifai`](https://github.com/Enthusjast/dsh-ustc-notifai)）。
+
+### 1. 后端联动能力（Cordis 可选注入 `ustcCampusExt`）
+
+通过 `ctx.inject(['ustcCampusExt'], (scope) => ...)` 按需获取，不会阻塞插件自身启动：
+
+| 接口 | 具体方法 / 签名 | 说明 |
+| --- | --- | --- |
+| `registerPlugin` | `registerPlugin(manifest, setup)` | 注册插件元数据与生命周期（`setup(api)` 内支持 `onDispose` / `contribute`），并显示在工作台已连接插件列表 |
+| `schoolData`（只读） | `timetable`、`exams`、`grades`、`gradeTerms`、`trainingPlan`、`bbCourses`、`bbAssignments`、`youthActivities`、`youthDetail`、`youthCredits`、`transit` | 只读查询当前学期课表、考试、成绩与学期列表、培养方案、Blackboard 课程与作业、二课活动/详情/五育学分、校车时刻 |
+| `localAgenda` | `mutateItem`、`findItems`、`findTodo`、`revision`、`onChange` | 读写本地待办、便笺与活动并监听变更（建议在 `id` 中加插件专属前缀，避免冲突） |
+| `agendaSources` | `register({ id, label, requiresSchoolAccount, maxAge, load })` | 注册外部日程/待办源，自动同步进桌面周历与 AI 综合日程工具 `campus_agenda` |
+| `feedSources` | `register({ id, label, category, kind, maxAge, load })` | 注册自定义资讯源，自动融入「资讯」页的筛选、收藏与排序 |
+| `profile` | `read`、`rank`、`filterVisible`、`version`、`recordFeedback`、`recordSearch`、`getRecommendationContext`、`registerSourceLabels`、`allSourceLabels` | 读写完整脱敏本地推荐画像（学籍特征、常驻校区、五育缺口、兴趣/屏蔽词），复用排序引擎并上报反馈与来源中文名 |
+| `account`（非敏感） | `status`、`currentEpoch`、`onVerified`、`onRecovered`、`onInvalidated`、`onBeforeReplace` | 订阅登录核实、会话恢复、退出/换号清场与热更新前释放事件，用于安全清理插件自身的个人缓存 |
+
+### 2. 前端工作台联动（`globalThis[Symbol.for('dsh-ustc-campus.ui.v1')]`）
+
+注册表与加载顺序无关；外部组件会被自动包裹在 `PluginErrorBoundary` 中，并接收共享的 MD3 组件库（`kit`）与主题/日程上下文（`campus`）：
+
+| 方法 | 签名 | 说明 |
+| --- | --- | --- |
+| `registerTab` | `registerTab({ id, pluginId, label, subtitle, icon, order, Component })` | 在主工作台新增顶层页签（Tab）；同步在 `manifest.json` 的 `tab` 字段声明该 ID |
+| `registerServiceCard` | `registerServiceCard({ id, pluginId, title, area, order, Component })` | 在「校务」页挂载功能卡片（`area` 为 `'main'` 或 `'aside'`） |
+| `registerQuickLink` | `registerQuickLink({ id, pluginId, title, url, mark, icon, order })` | 在常用网站区域添加校内/学习快捷入口 |
+| `registerDeepLink` / `dispatchDeepLink` | `registerDeepLink(pluginId, handler)` / `dispatchDeepLink(pluginId, subpath, query)` | 支持应用内 `/ext/<pluginId>/...` 深链跳转与参数传递 |
+
+### 3. 不开放的安全红线
+
+- **统一身份认证与会话层（`school.mjs`）不开放**：学号凭据库、浏览器 Profile、Cookie、MFA 以及 `withSchoolRequest` / `withSchoolPage` 等高风险写请求接口保持黑盒，严禁尝试读取或绕过。
+- **日程页局部菜单与右侧叠卡不开放**：「更多选项」菜单与右侧叠卡不提供外部插件插槽，以保持日程页简洁一致。
+
+### 4. 常见联动场景示例
+
+- **学习 / 刷题 / 错题类插件**：只读调用 `schoolData.timetable` / `schoolData.exams` 自动匹配当前学期课程与近期考试；通过 `agendaSources.register` 或 `localAgenda` 将间隔复习计划推入工作台周历与 AI 综合日程；按需挂一个顶层 Tab 或校务页卡片作为快捷入口。
+- **通知 / 资讯聚合类插件**：通过 `registerTab` 提供独立浏览页，用 `profile.rank` 复用兴趣画像排序，用 `localAgenda.mutateItem` 一键转入待办，或通过 `feedSources.register` 直接融入「资讯」页。
+- **校务效率 / 工具类插件**：通过 `registerServiceCard` 在校务页提供轻量卡片、`registerQuickLink` 添加常用入口，并监听 `account.onInvalidated` 在换号/退出时清理个人缓存。
+
+### 5. 最小可选联动示例
+
+后端（`src/host.mjs`）：
+
+```js
+export function apply(ctx) {
+  // 独立功能照常启动；检测到主工作台时按需开启联动
+  ctx.inject(['ustcCampusExt'], (scope) => {
+    const ext = scope.ustcCampusExt;
+    const reg = ext.registerPlugin(
+      {
+        id: 'my-campus-plugin',
+        name: '我的校园插件',
+        version: '0.1.0',
+        api: '^1',
+        description: '可选联动示例',
+        repository: 'https://github.com/yourname/my-campus-plugin'
+      },
+      (api) => {
+        api.onDispose(api.agendaSources.register({
+          id: 'my-plugin-agenda',
+          label: '我的插件日程',
+          requiresSchoolAccount: false,
+          load: async ({ from, through }) => ({ entries: [], tasks: [], complete: true })
+        }));
+        api.onDispose(api.account.onInvalidated(() => {
+          // 退出或换号时清理本插件的个人缓存
+        }));
+      }
+    );
+    return () => reg.dispose();
+  });
+}
+```
+
+前端（`src/client.mjs`）：
+
+```js
+const UI_SYMBOL = Symbol.for('dsh-ustc-campus.ui.v1');
+
+export function apply(ctx) {
+  ctx.effect(() => {
+    const ui = globalThis[UI_SYMBOL];
+    if (!ui) return undefined;
+    return ui.registerTab({
+      id: 'my-tab',
+      pluginId: 'my-campus-plugin',
+      label: '示例页',
+      subtitle: '社区扩展页签',
+      order: 60,
+      Component: MyTabView
+    });
+  });
+}
+```
+
+### 6. 更多文档、发布建议与前端协作 Skill
+
+- **完整开发文档**：请阅读主仓库的 [`docs/plugin-development.md`](https://github.com/TwinJades/dsh-ustc-campus/blob/work/campus-100-beta1/docs/plugin-development.md)。
 - **发布建议（避免 `pnpm allowBuilds` 拦截）**：建议通过 `npm pack` 将构建产物（如 `lib/client.js`）打包为 `.tgz` 并附在 GitHub Release（工作台一键安装会优先下载并校验 Release `.tgz`，无需运行构建脚本）；如果仓库内已提交构建产物，建议在 `package.json` 使用 `prepack` 而非 `prepare` 脚本，否则直接从 Git URL 安装时会被 DSH 的 `pnpm` 构建白名单拦截。
-- **核心安全红线**：主工作台的 `school.mjs`（统一身份认证、凭据库、Cookie 与浏览器页面）保持核心黑盒，不向外部插件开放。
 - **建议配合使用的前端 Skill**（保持工程质量与 Material Design 3 体验一致）：
   - **Google Chrome `modern-web-guidance`**：<https://github.com/GoogleChrome/modern-web-guidance>
     `npx skills add GoogleChrome/modern-web-guidance`
