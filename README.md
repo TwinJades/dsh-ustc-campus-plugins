@@ -63,4 +63,6 @@
 > [!WARNING]
 > 本分区由社区开发者自行提报，仅经过基础格式与表面安全初筛，**未经完整代码审计**，安装前请务必自行核对源码。
 
-*暂无收录插件，欢迎提交第一个 PR！详见 [贡献与提报指南](CONTRIBUTING.md)。*
+| 插件 | 简介 | 分类 | 仓库与详情 |
+| --- | --- | --- | --- |
+| **dsh-study 学习工作台** (`dsh-study`) | 通用双通道刷题、错题复盘与试卷/PPT 生成插件，支持零模型一键出卷、`/study` 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出 | 学习 | [独立仓库](https://github.com/DDNdles/dsh-study) · [插件说明](community/dsh-study/README.md) |

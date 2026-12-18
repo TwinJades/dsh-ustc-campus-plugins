@@ -1,0 +1,16 @@
+{
+  "id": "dsh-study",
+  "name": "dsh-study 学习工作台",
+  "summary": "通用双通道刷题、错题复盘与试卷/PPT 生成插件：零模型一键出卷、/study 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出。",
+  "tier": "community",
+  "category": "学习",
+  "author": "DDNdles",
+  "repo": "DDNdles/dsh-study",
+  "repoUrl": "https://github.com/DDNdles/dsh-study",
+  "installUrl": "https://github.com/DDNdles/dsh-study",
+  "readmeUrl": "https://github.com/DDNdles/dsh-study#readme",
+  "version": "0.1.14",
+  "tgzUrl": "https://github.com/DDNdles/dsh-study/releases/download/v0.1.14/dsh-study-0.1.14.tgz",
+  "sha256": "a29045408fcd41401fe9136941d6480d8e7a3454c27f43188ca06ef5e3bbed61",
+  "api": "^1"
+}
