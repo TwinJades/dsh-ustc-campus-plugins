@@ -153,7 +153,7 @@ dsh-study/
 │   ├── pdf/{ustc-exam,gaokao}/   # 内置 PDF 试卷 LaTeX 模板
 │   └── ppt/review-classic/       # 内置讲评 PPT 模板、素雅底图、极简图标与 OFL 静态字体
 ├── schemas/                      # manifest / meta / taxonomy / question v1.0 JSON Schema
-├── https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/         # 自建题库最小原创模板与 SHA-256 刷新脚本
+├── examples/sample-bank/         # 自建题库最小原创模板与 SHA-256 刷新脚本
 ├── scripts/build.mjs             # esbuild 打包脚本
 └── tests/core.test.js            # 端到端核心单测（同步、校验、跨源检测、中文搜索、题目反馈、文件交付、大题清洗、错题、组卷、LaTeX 检测、PDF/PPT 文本层渲染、6 工具集成）
 ```
