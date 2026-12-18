@@ -31,7 +31,7 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/DDNdles/dsh-study/main/docs/preview.zh.svg" width="640" alt="学习工作台示意图，左侧选课，右侧预览试卷" /></p>
 
-> **数据与版权边界**：插件本身采用 [MIT License](https://github.com/DDNdles/dsh-study/blob/main/LICENSE)，**不内置任何课程真题或题库数据**。所有题库均由用户在运行时按需接入或同步（默认暂预置一个公开示例源 [DDNdles/USTC-Question-Bank](https://github.com/DDNdles/USTC-Question-Bank)，同时随包附带最小自建题库模板 [https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/](https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/)），经 Schema 与 SHA-256 校验后存储于本机独立数据目录。
+> **数据与版权边界**：插件本身采用 [MIT License](https://github.com/DDNdles/dsh-study/blob/main/LICENSE)，**不内置任何课程真题或题库数据**。所有题库均由用户在运行时按需接入或同步（默认暂预置一个公开示例源 [DDNdles/USTC-Question-Bank](https://github.com/DDNdles/USTC-Question-Bank)，同时随包附带最小自建题库模板 [examples/sample-bank/](https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/)），经 Schema 与 SHA-256 校验后存储于本机独立数据目录。
 
 <img alt="01" src="https://raw.githubusercontent.com/DDNdles/dsh-study/main/.github/assets/route-01.svg" width="100%" />
 
@@ -121,7 +121,7 @@ PDF 由宿主内嵌查看器显示。若查看器空白，可切换到「网页�
 
 ### 自建题库示例模板
 
-插件内置了一套最小原创示例题库 [https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/](https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/)（1 门示例课程 `DEMO101`，含单选、填空、解答各 1 题与 2 级知识点树），可直接用于离线体验或复制改造：
+插件内置了一套最小原创示例题库 [examples/sample-bank/](https://github.com/DDNdles/dsh-study/tree/main/examples/sample-bank/)（1 门示例课程 `DEMO101`，含单选、填空、解答各 1 题与 2 级知识点树），可直接用于离线体验或复制改造：
 
 ```bash
 # 修改 courses/<课号>/questions.jsonl 或 taxonomy.json 后，一键刷新统计与 SHA-256
