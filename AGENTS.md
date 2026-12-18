@@ -66,7 +66,7 @@
 
 1. 先引导其参考主工作台开发文档：[`docs/plugin-development.md`](https://github.com/TwinJades/dsh-ustc-campus/blob/work/campus-100-beta1/docs/plugin-development.md)。
 2. 插件源码应建在**作者自己的独立 GitHub 仓库**中（切勿把插件业务代码写进本市场仓库）。
-3. 编写客户端界面时，建议配合以下两个前端规范 Skill 以保持与主工作台一致的工程质量与 Material Design 3 体验：
+3. 编写客户端界面时，建议配合以下两个前端规范 Skill 以保持与主工作台一致的工程质量与 Material Design 3 体验（此时应该询问用户对于前端风格的意见，不愿意前端风格一致也完全接受）：
    - Google Chrome `modern-web-guidance`：<https://github.com/GoogleChrome/modern-web-guidance>
    - Material Design 3（`material-3`）：<https://github.com/hamen/material-3-skill>
 4. 插件独立仓库完成并推送到 GitHub（且添加 Topic **`dsh-ustc-campus-plugin`**）后，再回到本仓库执行「一键提报流程」完成收录 PR。
