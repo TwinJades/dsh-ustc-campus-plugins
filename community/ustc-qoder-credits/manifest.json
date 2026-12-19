@@ -9,5 +9,8 @@
   "repoUrl": "https://github.com/TwinJades/ustc-qoder-credits",
   "installUrl": "https://github.com/TwinJades/ustc-qoder-credits",
   "readmeUrl": "https://github.com/TwinJades/ustc-qoder-credits#readme",
+  "version": "0.1.0",
+  "tgzUrl": "https://github.com/TwinJades/ustc-qoder-credits/releases/download/v0.1.0/ustc-qoder-credits-0.1.0.tgz",
+  "sha256": "bfaed5fd935a02f42b33100c1e265b2d1a0696bf6e43d9a8fdd1bb481ab5a1cf",
   "api": "^1.1"
 }
