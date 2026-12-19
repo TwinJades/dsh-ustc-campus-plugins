@@ -45,8 +45,9 @@
 | 自定义资讯源 | 把外部通知或资讯流接入「资讯」页，自动支持筛选、收藏与排序 |
 | 本地兴趣画像与排序 | 读写脱敏后的学籍/校区/兴趣/屏蔽词画像，复用主工作台的推荐排序与反馈能力 |
 | 账号状态与清场信号 | 监听登录核实、会话恢复、退出/换号清场与热更新释放，安全清理插件自身的个人缓存 |
+| 受控校方请求（API 1.1） | 插件声明 `school-authenticated-request` 后，通过 `schoolRequest` 由宿主学校会话访问 HTTPS `*.ustc.edu.cn`，不暴露 Cookie、凭据或 `withSchoolRequest` |
 
-> **安全边界**：主工作台的统一身份认证、学号凭据库、Cookie、MFA 会话与校务写请求（`school.mjs`）始终保持黑盒，**不向任何外部插件开放**。
+> **安全边界**：主工作台的核心登录实现、学号凭据库、Cookie、MFA 会话与 `withSchoolRequest` / `withSchoolPage` 始终保持黑盒，**不向任何外部插件暴露**；外部插件只能使用宿主开放的结构化能力（只读 `schoolData`，或 API 1.1 声明 `school-authenticated-request` 的受控 `schoolRequest`）使用登录态，不能读取或篡改登录流程。
 
 - 开发者查看完整接口表、示例场景与最小代码模板：[`CONTRIBUTING.md`](CONTRIBUTING.md#二与主工作台的联动能力速查campus-plugin-api-v1)
 - AI 编程工具查规则与联动速查：[`AGENTS.md`](AGENTS.md)
@@ -87,3 +88,4 @@
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
 | **dsh-study 学习工作台** (`dsh-study`) | 通用双通道刷题、错题复盘与试卷/PPT 生成插件，支持零模型一键出卷、`/study` 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出 | 学习 | [独立仓库](https://github.com/DDNdles/dsh-study) · [插件说明](community/dsh-study/README.md) |
+| **词元工坊额度** (`ustc-qoder-credits`) | 定时检查并领取词元工坊 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务 | 工具 | [独立仓库](https://github.com/TwinJades/ustc-qoder-credits) · [插件说明](community/ustc-qoder-credits/README.md) |

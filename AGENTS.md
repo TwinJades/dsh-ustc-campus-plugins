@@ -51,14 +51,14 @@
      - `repo`：`owner/repo` 格式。
      - `repoUrl`：插件源码仓库 `https://` 地址。
      - `installUrl`：供 DSH 安装的 `https://` 地址。
-     - `api`：兼容的 Campus Plugin API 版本范围，匹配 `^\^?\d+(?:\.\d+)?$`（对接 v1 写 `"^1"`）。
+     - `api`：兼容的 Campus Plugin API 版本范围，匹配 `^\^?\d+(?:\.\d+)?$`（对接 v1 写 `"^1"`；使用 API 1.1 的受控校方请求能力写 `"^1.1"`）。
    - **可选字段**：`readmeUrl`（`https://` 地址）、`tab`（注册的顶层 Tab ID，无顶层 Tab 时省略即可）、`version`、`tgzUrl`（GitHub Releases `.tgz` `https://` 地址）与 `sha256`（64 位小写十六进制；`community` 设置 `tgzUrl` 或 `sha256` 时两者必须成对出现，`verified` 则强制三项齐备）。
    - **URL 安全规则**：所有 `https://` 链接不得嵌入用户名或密码（如 `https://user:pass@...`）。
 4. **`registry.json` 与 `manifest.json` 必须全等**：
    - [`scripts/validate.mjs`](scripts/validate.mjs) 使用 `assert.deepEqual` 对比两者对象结构与字段值，任何偏差都会导致 CI 失败。
 5. **安全与合规红线（触发即拒绝收录）**：
-   - 禁止收录要求修改 DSH 宿主源码的插件。
-   - 禁止收录尝试绕过、读取或窃取主工作台 `school.mjs` 统一身份认证、凭据库、Cookie 或 MFA 会话的插件。
+   - 禁止收录要求用户自行修改 DSH 或主工作台宿主源码的插件；插件可以依赖主工作台正式发布的能力（例如 API 1.1 的受控校方请求）。
+   - 禁止收录尝试绕过、读取或窃取主工作台 `school.mjs` 统一身份认证、凭据库、Cookie 或 MFA 会话的插件；需要学校登录态时只能使用宿主开放的 `schoolData` 或声明 `school-authenticated-request` 的 `schoolRequest`。
    - 禁止收录含硬编码凭据/密钥、恶意行为或不可审查的混淆二进制文件。
 
 ---
@@ -73,13 +73,14 @@
 | --- | --- | --- |
 | 后端插件注册 | `ustcCampusExt.registerPlugin(manifest, setup)` | 通过 `ctx.inject(['ustcCampusExt'], ...)` 可选注入；`setup(api)` 内用 `onDispose` / `contribute` 管理生命周期 |
 | 只读校务数据 | `ustcCampusExt.schoolData`: `timetable`、`exams`、`grades`、`gradeTerms`、`trainingPlan`、`bbCourses`、`bbAssignments`、`youthActivities`、`youthDetail`、`youthCredits`、`transit` | 只读查询课表、考试、成绩、培养方案、Blackboard、二课与校车时刻 |
+| 受控校方请求（API 1.1） | `pluginCtx.schoolRequest.request({ url, method?, form?, json?, accept? })`（清单声明 `capabilities: ['school-authenticated-request']`） | 宿主在学校会话内访问 HTTPS `*.ustc.edu.cn`，返回受限的 `{ ok, status, location, contentType, body, error }`；不暴露 Cookie、凭据或 `withSchoolRequest`，高权限能力需在代码中说明用途与降级 |
 | 本地日程与待办 | `ustcCampusExt.localAgenda`: `mutateItem`、`findItems`、`findTodo`、`revision`、`onChange` | 读写本地待办、便笺与活动（`id` 建议带插件专属前缀） |
 | 外部周历日程源 | `ustcCampusExt.agendaSources.register({ id, label, requiresSchoolAccount, maxAge, load })` | 自动同步进工作台周历与 AI 综合日程工具 `campus_agenda` |
 | 自定义资讯源 | `ustcCampusExt.feedSources.register({ id, label, category, kind, maxAge, load })` | 自动接入「资讯」页筛选、收藏与排序 |
 | 本地推荐画像 | `ustcCampusExt.profile`: `read`、`rank`、`filterVisible`、`version`、`recordFeedback`、`recordSearch`、`getRecommendationContext`、`registerSourceLabels`、`allSourceLabels` | 读写脱敏画像、复用推荐排序并上报反馈与来源中文名 |
 | 账号非敏感生命周期 | `ustcCampusExt.account`: `status`、`currentEpoch`、`onVerified`、`onRecovered`、`onInvalidated`、`onBeforeReplace` | 退出/换号/热更新时清理插件个人缓存 |
 | 前端工作台 UI | `globalThis[Symbol.for('dsh-ustc-campus.ui.v1')]`: `registerTab`、`registerServiceCard`、`registerQuickLink`、`registerDeepLink`、`dispatchDeepLink` | 新增顶层 Tab（需同步 `manifest.json` 的 `tab`）、校务页卡片（`area: 'main' \| 'aside'`）、常用网站入口、`/ext/<pluginId>/...` 深链；自动包裹 `PluginErrorBoundary` 并共享 `kit` 与主题上下文 |
-| **禁止依赖（不开放）** | `school.mjs`、凭据库、Cookie、MFA、`withSchoolRequest` / `withSchoolPage`；日程页「更多选项」菜单与右侧叠卡 | 属于宿主核心黑盒或无插槽区域，严禁访问或绕过 |
+| **禁止依赖（不开放）** | `school.mjs`、凭据库、Cookie、MFA、`withSchoolRequest` / `withSchoolPage`；日程页「更多选项」菜单与右侧叠卡 | 属于宿主核心黑盒或无插槽区域，严禁访问或绕过；需要使用登录态时应改用宿主开放的 `schoolData` 或 `schoolRequest` |
 
 ### 开发流程
 
