@@ -88,4 +88,4 @@
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
 | **dsh-study 学习工作台** (`dsh-study`) | 通用双通道刷题、错题复盘与试卷/PPT 生成插件，支持零模型一键出卷、`/study` 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出 | 学习 | [独立仓库](https://github.com/DDNdles/dsh-study) · [插件说明](community/dsh-study/README.md) |
-| **词元工坊额度** (`ustc-qoder-credits`) | 定时检查并领取词元工坊 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务 | 工具 | [独立仓库](https://github.com/TwinJades/ustc-qoder-credits) · [插件说明](community/ustc-qoder-credits/README.md) |
+| **Qoder 共享额度** (`ustc-qoder-credits`) | 定时检查并领取 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务 | 工具 | [独立仓库](https://github.com/TwinJades/ustc-qoder-credits) · [插件说明](community/ustc-qoder-credits/README.md) |
