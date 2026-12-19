@@ -35,6 +35,19 @@
       "tgzUrl": "https://github.com/DDNdles/dsh-study/releases/download/v0.1.14/dsh-study-0.1.14.tgz",
       "sha256": "a29045408fcd41401fe9136941d6480d8e7a3454c27f43188ca06ef5e3bbed61",
       "api": "^1"
+    },
+    {
+      "id": "ustc-qoder-credits",
+      "name": "词元工坊额度",
+      "summary": "定时检查并领取词元工坊 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务。",
+      "tier": "community",
+      "category": "工具",
+      "author": "TwinJades",
+      "repo": "TwinJades/ustc-qoder-credits",
+      "repoUrl": "https://github.com/TwinJades/ustc-qoder-credits",
+      "installUrl": "https://github.com/TwinJades/ustc-qoder-credits",
+      "readmeUrl": "https://github.com/TwinJades/ustc-qoder-credits#readme",
+      "api": "^1.1"
     }
   ],
   "blocked": []

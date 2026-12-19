@@ -48,6 +48,7 @@
 | --- | --- | --- |
 | `registerPlugin` | `registerPlugin(manifest, setup)` | 注册插件元数据与生命周期（`setup(api)` 内支持 `onDispose` / `contribute`），并显示在工作台已连接插件列表 |
 | `schoolData`（只读） | `timetable`、`exams`、`grades`、`gradeTerms`、`trainingPlan`、`bbCourses`、`bbAssignments`、`youthActivities`、`youthDetail`、`youthCredits`、`transit` | 只读查询当前学期课表、考试、成绩与学期列表、培养方案、Blackboard 课程与作业、二课活动/详情/五育学分、校车时刻 |
+| `schoolRequest`（API 1.1，按能力开放） | `request({ url, method?, form?, json?, accept? })` | 插件清单声明 `capabilities: ['school-authenticated-request']` 后可用；宿主在校内学校会话中访问 HTTPS `*.ustc.edu.cn`，返回受限的 `{ ok, status, location, contentType, body, error }`，不暴露 Cookie、凭据、原始会话或 `withSchoolRequest` |
 | `localAgenda` | `mutateItem`、`findItems`、`findTodo`、`revision`、`onChange` | 读写本地待办、便笺与活动并监听变更（建议在 `id` 中加插件专属前缀，避免冲突） |
 | `agendaSources` | `register({ id, label, requiresSchoolAccount, maxAge, load })` | 注册外部日程/待办源，自动同步进桌面周历与 AI 综合日程工具 `campus_agenda` |
 | `feedSources` | `register({ id, label, category, kind, maxAge, load })` | 注册自定义资讯源，自动融入「资讯」页的筛选、收藏与排序 |
@@ -67,7 +68,8 @@
 
 ### 3. 不开放的安全红线
 
-- **统一身份认证与会话层（`school.mjs`）不开放**：学号凭据库、浏览器 Profile、Cookie、MFA 以及 `withSchoolRequest` / `withSchoolPage` 等高风险写请求接口保持黑盒，严禁尝试读取或绕过。
+- **统一身份认证与会话层（`school.mjs`）不开放**：学号凭据库、浏览器 Profile、Cookie、MFA 以及 `withSchoolRequest` / `withSchoolPage` 等登录实现与原始会话保持黑盒，严禁尝试读取、篡改或绕过。
+- **使用登录态必须走宿主受控能力**：只读数据用 `schoolData`；需要带登录态访问其他校内接口时，声明 `school-authenticated-request` 并使用 `schoolRequest`（API 1.1 / 宿主 `1.0.0-beta.6` 及以上），不要尝试自行读取 Cookie 或实现绕过宿主的认证流程。
 - **日程页局部菜单与右侧叠卡不开放**：「更多选项」菜单与右侧叠卡不提供外部插件插槽，以保持日程页简洁一致。
 
 ### 4. 常见联动场景示例
