@@ -38,8 +38,8 @@
     },
     {
       "id": "ustc-qoder-credits",
-      "name": "词元工坊额度",
-      "summary": "定时检查并领取词元工坊 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务。",
+      "name": "Qoder 共享额度",
+      "summary": "定时检查并领取 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务。",
       "tier": "community",
       "category": "工具",
       "author": "TwinJades",
@@ -47,9 +47,9 @@
       "repoUrl": "https://github.com/TwinJades/ustc-qoder-credits",
       "installUrl": "https://github.com/TwinJades/ustc-qoder-credits",
       "readmeUrl": "https://github.com/TwinJades/ustc-qoder-credits#readme",
-      "version": "0.1.0",
-      "tgzUrl": "https://github.com/TwinJades/ustc-qoder-credits/releases/download/v0.1.0/ustc-qoder-credits-0.1.0.tgz",
-      "sha256": "bfaed5fd935a02f42b33100c1e265b2d1a0696bf6e43d9a8fdd1bb481ab5a1cf",
+      "version": "0.2.0",
+      "tgzUrl": "https://github.com/TwinJades/ustc-qoder-credits/releases/download/v0.2.0/ustc-qoder-credits-0.2.0.tgz",
+      "sha256": "f4b36d977696f8675d899cf43e5fb7c138924e3bcd9a1f18f3b1cb24b408297a",
       "api": "^1.1"
     }
   ],
