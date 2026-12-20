@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkBuiltins } from './check-builtins.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,47}$/;
@@ -63,11 +64,16 @@ function validateManifest(entry, expectedDirId = null, expectedTier = null) {
   assert.match(entry.api ?? '', API_RE, `invalid api range: ${entry.api}`);
 }
 
-for (const requiredFile of ['builtin/README.md', 'verified/README.md', 'community/README.md', 'blocked.json']) {
+for (const requiredFile of ['README.md', 'builtin/README.md', 'builtin/released.json', 'verified/README.md', 'community/README.md', 'blocked.json']) {
   assert.equal(existsSync(join(ROOT, requiredFile)), true, `missing ${requiredFile}`);
 }
 assert.equal(existsSync(join(ROOT, 'plugins')), false, 'legacy plugins/ directory must not exist; use verified/ or community/');
 
+checkBuiltins(
+  JSON.parse(readFileSync(join(ROOT, 'builtin/released.json'), 'utf8')),
+  readFileSync(join(ROOT, 'README.md'), 'utf8'),
+  readFileSync(join(ROOT, 'builtin/README.md'), 'utf8')
+);
 const blockedList = JSON.parse(readFileSync(join(ROOT, 'blocked.json'), 'utf8'));
 assert.ok(Array.isArray(blockedList), 'blocked.json must be an array');
 const blockedIds = new Set();

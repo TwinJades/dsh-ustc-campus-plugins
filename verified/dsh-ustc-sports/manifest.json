@@ -1,0 +1,16 @@
+{
+  "id": "dsh-ustc-sports",
+  "name": "科大体育场馆",
+  "summary": "离线检索 32 个场馆条目、开放时间与校方预约入口，不代预约。",
+  "tier": "verified",
+  "category": "生活",
+  "author": "TwinJades",
+  "repo": "TwinJades/dsh-ustc-sports",
+  "repoUrl": "https://github.com/TwinJades/dsh-ustc-sports",
+  "installUrl": "https://github.com/TwinJades/dsh-ustc-sports",
+  "readmeUrl": "https://github.com/TwinJades/dsh-ustc-sports#readme",
+  "version": "0.1.0",
+  "tgzUrl": "https://github.com/TwinJades/dsh-ustc-sports/releases/download/v0.1.0/dsh-ustc-sports-0.1.0.tgz",
+  "sha256": "9dd4a1c7f19e16d7308d10dda42c40c00f8b9bc0bf6c2b7557e94346f8bdb09a",
+  "api": "^1"
+}

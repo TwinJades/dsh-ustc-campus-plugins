@@ -1,0 +1,16 @@
+{
+  "id": "dsh-ustc-campus-guides",
+  "name": "校园办事指南与网站导航（GuideSkill）",
+  "summary": "独立 DSH 技能与校务页搜索目录。工作台 1.0.0 已有内置指南，按需安装。",
+  "tier": "verified",
+  "category": "工具",
+  "author": "TwinJades",
+  "repo": "TwinJades/dsh-ustc-campus-guides",
+  "repoUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides",
+  "installUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides",
+  "readmeUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides#readme",
+  "version": "0.1.0",
+  "tgzUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides/releases/download/v0.1.0/dsh-ustc-campus-guides-0.1.0.tgz",
+  "sha256": "816a4f4fab2f201ec65a1b00be79e75af5badb5c5c590e54215c15b7659f1f92",
+  "api": "^1"
+}

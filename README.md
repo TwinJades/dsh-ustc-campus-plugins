@@ -2,7 +2,7 @@
 
 这里是 [**科大校园工作台（`dsh-ustc-campus`）**](https://github.com/TwinJades/dsh-ustc-campus) 的社区插件目录与发现仓库（架构设计参考 [`yetone/magpie`](https://github.com/yetone/magpie) 与 `magpie-community/plugins`）。
 
-所有扩展均作为**独立 DSH 插件**运行，在 DSH 桌面端 **「插件 → 添加插件」** 中粘贴插件仓库地址或 `.tgz` 路径即可安装；同时也可在「校园 → 插件」页直接浏览、检索和复制安装指令。
+[内置模块](builtin/README.md)随主工作台提供，在「校园 → 插件」页开启，无需另装。外部插件需单独安装：在 DSH 桌面端 **「插件 → 添加插件」** 中粘贴插件仓库地址或 `.tgz` 路径，也可在「校园 → 插件」页浏览、检索和复制安装指令。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ## 插件可以与主工作台怎么联动？（可选增强）
 
-所有插件都是**独立的 DSH 插件**，单独安装即可使用；当与 [**科大校园工作台（`dsh-ustc-campus`）**](https://github.com/TwinJades/dsh-ustc-campus) 同时安装时，还可以按需接入 **Campus Plugin API v1** 实现深度联动（未安装主工作台时优雅降级，不影响独立运行）：
+外部插件作为**独立的 DSH 插件**运行。与 [**科大校园工作台（`dsh-ustc-campus`）**](https://github.com/TwinJades/dsh-ustc-campus) 同时安装时，可按需接入 **Campus Plugin API v1**：
 
 | 联动方向 | 能做到什么 |
 | --- | --- |
@@ -56,19 +56,20 @@
 
 ## 一、内置模块（Builtin）
 
-以下能力已直接包含在 [`dsh-ustc-campus`](https://github.com/TwinJades/dsh-ustc-campus) 中：
+随[主工作台正式版](https://github.com/TwinJades/dsh-ustc-campus/releases/tag/v1.0.0) `v1.0.0` 提供，共 10 项。在「校园 → 插件」页按需开启，无需另装。[查看内置目录](builtin/README.md)
 
-| 模块 | 能力摘要 |
-| --- | --- |
-| 日程与本地待办 | 北京时间周历、`.ics` 导入、本地待办与便笺、AI 综合日程规划 |
-| 校园资讯与推荐 | 25 个官方及校内公开资讯源、自定义订阅、本地兴趣画像排序 |
-| 教务与个人学业 | 课表同步、成绩与 GPA 查询、培养方案核算、近期考试安排、教务课表直达 |
-| Blackboard 课程作业 | 当前学期课程与作业截止同步、提交状态核对与附件提交、Blackboard 直达 |
-| 青春科大第二课堂 | 二课活动检索、五育学时、报名/取消与作品提交、青春科大直达 |
-| 西区与高新图书馆 | 学习空间分类、实时占用查询与研讨室预约/取消、双馆入口直达 |
-| 校园班车时刻 | 各校区及高新/先研院/太湖路班车时刻、节假日年表与换乘建议 |
-| 也西书架与评课社区 | 公开课程资料检索、USTC 评课社区公开评分和点评查询、双站直达 |
-| 校园办事指南与网站导航 | 「我的科大」「学工系统」「教务指南」直达与办事指南/校内网站知识库技能 |
+| 模块 | 能力摘要 | 对应入口 |
+| --- | --- | --- |
+| 日程与本地待办 <!-- id:agenda --> | 北京时间周历、`.ics` 导入、本地待办与便笺、AI 综合日程规划 | 日程 |
+| 校园资讯与推荐 <!-- id:feed --> | 25 个官方及校内公开资讯源、自定义订阅、本地兴趣画像排序 | 资讯 |
+| 教务与个人学业 <!-- id:academics --> | 课表同步、成绩与 GPA 查询、培养方案核算、近期考试安排、教务课表直达 | 校务 |
+| Blackboard 课程作业 <!-- id:blackboard --> | 当前学期课程与作业截止同步、提交状态核对与附件提交、Blackboard 直达 | 日程 / 校务 |
+| 青春科大第二课堂 <!-- id:youth --> | 二课活动检索、五育学时、报名/取消与作品提交、青春科大直达 | 资讯 / 校务 |
+| 西区与高新图书馆 <!-- id:library --> | 学习空间分类、实时占用查询与研讨室预约/取消、双馆入口直达 | 校务 |
+| 校园班车时刻 <!-- id:transit --> | 各校区及高新/先研院/太湖路班车时刻、节假日年表与换乘建议 | 校务 |
+| 也西书架 <!-- id:materials --> | 检索公开课程资料，直达也西书架 | 校务 |
+| 评课社区 <!-- id:reviews --> | 查询课程公开评分与点评，直达 USTC 评课社区 | 校务 |
+| 校园办事指南与网站导航 <!-- id:campus-guides --> | 「我的科大」「学工系统」「教务指南」直达与办事指南/校内网站知识库技能 | 校务 / 对话 |
 
 ---
 
@@ -77,6 +78,9 @@
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
 | **NotifAI 全校公开通知** (`dsh-ustc-notifai`) | 聚合全校 137 个公开来源通知与北京时间截止日，本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具 | 资讯 | [独立仓库](https://github.com/Enthusjast/dsh-ustc-notifai) · [插件说明](verified/dsh-ustc-notifai/README.md) |
+| **科大体育场馆** (`dsh-ustc-sports`) | 离线检索 32 个场馆条目、开放时间与校方预约入口，不代预约。 | 生活 | [独立仓库](https://github.com/TwinJades/dsh-ustc-sports) · [插件说明](verified/dsh-ustc-sports/README.md) |
+| **空闲教室** (`dsh-ustc-classrooms`) | 按校区与时段查询公开使用记录，支持对照课表。结果为排课推断，不代表现场占用。 | 教务 | [独立仓库](https://github.com/TwinJades/dsh-ustc-classrooms) · [插件说明](verified/dsh-ustc-classrooms/README.md) |
+| **校园办事指南与网站导航（GuideSkill）** (`dsh-ustc-campus-guides`) | 独立 DSH 技能与校务页搜索目录。工作台 1.0.0 已有内置指南，按需安装。 | 工具 | [独立仓库](https://github.com/TwinJades/dsh-ustc-campus-guides) · [插件说明](verified/dsh-ustc-campus-guides/README.md) |
 
 ---
 
