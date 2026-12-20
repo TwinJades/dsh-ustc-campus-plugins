@@ -1,0 +1,16 @@
+{
+  "id": "dsh-ustc-classrooms",
+  "name": "空闲教室",
+  "summary": "按校区与时段查询公开使用记录，支持对照课表。结果为排课推断，不代表现场占用。",
+  "tier": "verified",
+  "category": "教务",
+  "author": "TwinJades",
+  "repo": "TwinJades/dsh-ustc-classrooms",
+  "repoUrl": "https://github.com/TwinJades/dsh-ustc-classrooms",
+  "installUrl": "https://github.com/TwinJades/dsh-ustc-classrooms",
+  "readmeUrl": "https://github.com/TwinJades/dsh-ustc-classrooms#readme",
+  "version": "0.1.0",
+  "tgzUrl": "https://github.com/TwinJades/dsh-ustc-classrooms/releases/download/v0.1.0/dsh-ustc-classrooms-0.1.0.tgz",
+  "sha256": "80b3a4ff06173555059f55e7e32d6083d1ec48bba725bffadb00e97c7f702535",
+  "api": "^1"
+}

@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "modules": [
+    {"id":"agenda","name":"日程与本地待办","entries":["日程"]},
+    {"id":"feed","name":"校园资讯与推荐","entries":["资讯"]},
+    {"id":"academics","name":"教务与个人学业","entries":["校务"]},
+    {"id":"blackboard","name":"Blackboard 课程作业","entries":["日程","校务"]},
+    {"id":"youth","name":"青春科大第二课堂","entries":["资讯","校务"]},
+    {"id":"library","name":"西区与高新图书馆","entries":["校务"]},
+    {"id":"transit","name":"校园班车时刻","entries":["校务"]},
+    {"id":"materials","name":"也西书架","entries":["校务"]},
+    {"id":"reviews","name":"评课社区","entries":["校务"]},
+    {"id":"campus-guides","name":"校园办事指南与网站导航","entries":["校务","对话"]}
+  ]
+}

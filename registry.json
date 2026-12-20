@@ -2,6 +2,38 @@
   "version": 1,
   "verified": [
     {
+      "id": "dsh-ustc-campus-guides",
+      "name": "校园办事指南与网站导航（GuideSkill）",
+      "summary": "独立 DSH 技能与校务页搜索目录。工作台 1.0.0 已有内置指南，按需安装。",
+      "tier": "verified",
+      "category": "工具",
+      "author": "TwinJades",
+      "repo": "TwinJades/dsh-ustc-campus-guides",
+      "repoUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides",
+      "installUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides",
+      "readmeUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides#readme",
+      "version": "0.1.0",
+      "tgzUrl": "https://github.com/TwinJades/dsh-ustc-campus-guides/releases/download/v0.1.0/dsh-ustc-campus-guides-0.1.0.tgz",
+      "sha256": "816a4f4fab2f201ec65a1b00be79e75af5badb5c5c590e54215c15b7659f1f92",
+      "api": "^1"
+    },
+    {
+      "id": "dsh-ustc-classrooms",
+      "name": "空闲教室",
+      "summary": "按校区与时段查询公开使用记录，支持对照课表。结果为排课推断，不代表现场占用。",
+      "tier": "verified",
+      "category": "教务",
+      "author": "TwinJades",
+      "repo": "TwinJades/dsh-ustc-classrooms",
+      "repoUrl": "https://github.com/TwinJades/dsh-ustc-classrooms",
+      "installUrl": "https://github.com/TwinJades/dsh-ustc-classrooms",
+      "readmeUrl": "https://github.com/TwinJades/dsh-ustc-classrooms#readme",
+      "version": "0.1.0",
+      "tgzUrl": "https://github.com/TwinJades/dsh-ustc-classrooms/releases/download/v0.1.0/dsh-ustc-classrooms-0.1.0.tgz",
+      "sha256": "80b3a4ff06173555059f55e7e32d6083d1ec48bba725bffadb00e97c7f702535",
+      "api": "^1"
+    },
+    {
       "id": "dsh-ustc-notifai",
       "name": "NotifAI 全校公开通知",
       "summary": "聚合全校 137 个公开来源通知与北京时间截止日，支持本机 SQLite 缓存、Markdown 正文、收藏、转入日程待办与独立 MCP 工具。",
@@ -17,6 +49,22 @@
       "sha256": "e2863a661f4d6b99459213fd6cb6d4eea051518bbd9cb78935910cf30bbe5d02",
       "api": "^1",
       "tab": "notifai"
+    },
+    {
+      "id": "dsh-ustc-sports",
+      "name": "科大体育场馆",
+      "summary": "离线检索 32 个场馆条目、开放时间与校方预约入口，不代预约。",
+      "tier": "verified",
+      "category": "生活",
+      "author": "TwinJades",
+      "repo": "TwinJades/dsh-ustc-sports",
+      "repoUrl": "https://github.com/TwinJades/dsh-ustc-sports",
+      "installUrl": "https://github.com/TwinJades/dsh-ustc-sports",
+      "readmeUrl": "https://github.com/TwinJades/dsh-ustc-sports#readme",
+      "version": "0.1.0",
+      "tgzUrl": "https://github.com/TwinJades/dsh-ustc-sports/releases/download/v0.1.0/dsh-ustc-sports-0.1.0.tgz",
+      "sha256": "9dd4a1c7f19e16d7308d10dda42c40c00f8b9bc0bf6c2b7557e94346f8bdb09a",
+      "api": "^1"
     }
   ],
   "community": [
