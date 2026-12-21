@@ -2,7 +2,7 @@
 
 本仓库是 [**科大校园工作台（`dsh-ustc-campus`）**](https://github.com/TwinJades/dsh-ustc-campus) 的社区插件目录与自动发现索引库。
 
-> **定位铁律**：本仓库**只存放插件清单索引与各插件自带的 `README.md`**。**严禁**将插件源代码、构建产物（`dist/`、`lib/`）、`node_modules/`、`.tgz` 安装包或 `.sha256` 校验文件放入本仓库；作者应在各自独立的 GitHub 仓库开发与发版。
+> **定位铁律**：本仓库**只存放插件清单索引与各插件自带的 `README.md`**。**严禁**将插件源代码、构建产物（`dist/`、`lib/`）、`node_modules/`、`.tgz` 安装包或 `.sha256` 校验文件放入本仓库；作者应在各自独立的 GitHub 仓库开发与发版。未完成事项记在[项目待办](docs/backlog.md)，验收通过后删掉对应条目。
 
 ---
 
