@@ -87,7 +87,7 @@
     {
       "id": "ustc-qoder-credits",
       "name": "Qoder 共享额度",
-      "summary": "定时检查并领取 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务。",
+      "summary": "自动切换到像素校园，逐项领取当前可领的 Qoder 共享额度奖励，不代做任务。",
       "tier": "community",
       "category": "工具",
       "author": "TwinJades",
@@ -95,9 +95,9 @@
       "repoUrl": "https://github.com/TwinJades/ustc-qoder-credits",
       "installUrl": "https://github.com/TwinJades/ustc-qoder-credits",
       "readmeUrl": "https://github.com/TwinJades/ustc-qoder-credits#readme",
-      "version": "0.2.0",
-      "tgzUrl": "https://github.com/TwinJades/ustc-qoder-credits/releases/download/v0.2.0/ustc-qoder-credits-0.2.0.tgz",
-      "sha256": "f4b36d977696f8675d899cf43e5fb7c138924e3bcd9a1f18f3b1cb24b408297a",
+      "version": "0.3.0",
+      "tgzUrl": "https://github.com/TwinJades/ustc-qoder-credits/releases/download/v0.3.0/ustc-qoder-credits-0.3.0.tgz",
+      "sha256": "b0d148235f41fdc84a8dde5ae4d647b44a5b9d409182f0a2f649743775054bfd",
       "api": "^1.1"
     }
   ],

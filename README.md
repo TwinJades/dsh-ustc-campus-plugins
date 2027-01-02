@@ -92,4 +92,4 @@
 
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
-| **Qoder 共享额度** (`ustc-qoder-credits`) | 定时检查并领取 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务 | 工具 | [独立仓库](https://github.com/TwinJades/ustc-qoder-credits) · [插件说明](community/ustc-qoder-credits/README.md) |
+| **Qoder 共享额度** (`ustc-qoder-credits`) | 自动切换到像素校园，逐项领取当前可领的 Qoder 共享额度奖励，不代做任务 | 工具 | [独立仓库](https://github.com/TwinJades/ustc-qoder-credits) · [插件说明](community/ustc-qoder-credits/README.md) |
