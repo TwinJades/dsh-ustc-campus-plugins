@@ -2,7 +2,7 @@
   "id": "dsh-study",
   "name": "dsh-study 学习工作台",
   "summary": "通用双通道刷题、错题复盘与试卷/PPT 生成插件：零模型一键出卷、/study 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出。",
-  "tier": "community",
+  "tier": "verified",
   "category": "学习",
   "author": "DDNdles",
   "repo": "DDNdles/dsh-study",

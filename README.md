@@ -81,6 +81,7 @@
 | **科大体育场馆** (`dsh-ustc-sports`) | 离线检索 32 个场馆条目、开放时间与校方预约入口，不代预约。 | 生活 | [独立仓库](https://github.com/TwinJades/dsh-ustc-sports) · [插件说明](verified/dsh-ustc-sports/README.md) |
 | **空闲教室** (`dsh-ustc-classrooms`) | 按校区与时段查询公开使用记录，支持对照课表。结果为排课推断，不代表现场占用。 | 教务 | [独立仓库](https://github.com/TwinJades/dsh-ustc-classrooms) · [插件说明](verified/dsh-ustc-classrooms/README.md) |
 | **校园办事指南与网站导航（GuideSkill）** (`dsh-ustc-campus-guides`) | 独立 DSH 技能与校务页搜索目录。工作台 1.0.0 已有内置指南，按需安装。 | 工具 | [独立仓库](https://github.com/TwinJades/dsh-ustc-campus-guides) · [插件说明](verified/dsh-ustc-campus-guides/README.md) |
+| **dsh-study 学习工作台** (`dsh-study`) | 通用双通道刷题、错题复盘与试卷/PPT 生成插件，支持零模型一键出卷、`/study` 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出 | 学习 | [独立仓库](https://github.com/DDNdles/dsh-study) · [插件说明](verified/dsh-study/README.md) |
 
 ---
 
@@ -91,5 +92,4 @@
 
 | 插件 | 简介 | 分类 | 仓库与详情 |
 | --- | --- | --- | --- |
-| **dsh-study 学习工作台** (`dsh-study`) | 通用双通道刷题、错题复盘与试卷/PPT 生成插件，支持零模型一键出卷、`/study` 协作、本地题库与错题本、LaTeX PDF 与讲评 PPT 导出 | 学习 | [独立仓库](https://github.com/DDNdles/dsh-study) · [插件说明](community/dsh-study/README.md) |
 | **Qoder 共享额度** (`ustc-qoder-credits`) | 定时检查并领取 Qoder 共享额度中已完成的任务，仅复用校园工作台学校会话，不代做任务 | 工具 | [独立仓库](https://github.com/TwinJades/ustc-qoder-credits) · [插件说明](community/ustc-qoder-credits/README.md) |
