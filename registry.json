@@ -20,7 +20,7 @@
     {
       "id": "dsh-ustc-campus-guides",
       "name": "校园办事指南与网站导航（GuideSkill）",
-      "summary": "独立 DSH 技能与校务页搜索目录。工作台 1.0.0 已有内置指南，按需安装。",
+      "summary": "独立 DSH 技能与校务页搜索目录。工作台 v1.1.0 已内置办事指南和网站导航，无需重复安装。",
       "tier": "verified",
       "category": "工具",
       "author": "TwinJades",
